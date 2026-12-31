@@ -1,0 +1,7 @@
+// Kiểm liên kết nội bộ của web đã dựng: node tao/kiem.mjs [thư mục ảnh gốc để kiểm cả ảnh]
+import fs from 'node:fs'; import path from 'node:path';
+const RA = 'ra', cau = JSON.parse(fs.readFileSync('cau-hinh.json')), G = (process.env.GOC ?? cau.goc).replace(/\/$/, ''), TEP = G + '/tep', UP = process.argv[2] || 'ra/tep', hong = new Map(); let n = 0, m = 0;
+const di = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? di(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : [])); const anh = new Set();
+for (const f of di(RA)) { if (f.includes('quan-tri')) continue; n++; const h = fs.readFileSync(f, 'utf8'); if (/\{\{\w+\}\}|undefined\/|\bNaN\b/.test(h)) hong.set('còn chỗ trống trong ' + f, f);
+  for (const [, u] of h.matchAll(/(?:href|src|data-src)=["']([^"'#?]+)/g)) { m++; if (u.startsWith(TEP + '/')) anh.add(decodeURIComponent(u.slice(TEP.length + 1).replaceAll('&amp;', '&'))); else if (u.startsWith(G + '/')) { const p = path.join(RA, decodeURIComponent(u.slice(G.length))); if (!(fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html'))))) hong.set(u, f); } } }
+const thieu = UP ? [...anh].filter((a) => !fs.existsSync(path.join(UP, a))) : []; console.log(n, 'trang,', m, 'liên kết,', anh.size, 'tệp ảnh'); for (const [u, f] of hong) console.log('HỎNG', u, '←', f); thieu.forEach((a) => console.log('THIẾU ẢNH', a)); process.exitCode = hong.size ? 1 : 0;

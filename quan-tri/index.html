@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Quản trị web CRCK</title>
+<script>try{if(localStorage.getItem('ck_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="icon" href="logo-vrg.png"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="crck.css"><link rel="stylesheet" href="crck-thanh-phan.css"><link rel="stylesheet" href="qt.css"></head>
+<body class="ck">
+<div id="cua"><div class="ck-the cua"><img src="logo-vrg.png" alt=""><h1>Quản trị web CRCK</h1><p>Đăng nhập bằng tài khoản Google đã được cấp quyền.</p><div id="nutGoogle"></div><p id="cuaBao" role="alert"></p></div></div>
+<div id="khung" hidden><header class="ck-top" id="ckTop"></header><div class="ck-khung"><aside class="ck-ben" id="ckBen"></aside><main class="ck-noi" id="noi"></main></div></div>
+<div id="bao" role="status" aria-live="polite"></div><input type="file" id="chonTep" hidden>
+<script src="cau-hinh.js"></script>
+<script>
+window.CRCK_CAU_HINH={ten:'Quản trị web',logo:'logo-vrg.png',trangChu:'#/bai',timGoiY:'Tìm bài viết',chanMenu:'',linkTim:function(q){return '#/bai?q='+encodeURIComponent(q)},
+hinh:{anh:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',hop:'<path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',nguoi:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>',ra:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/>'},
+menu:[{id:'bai',ten:'Bài viết',hinh:'so',link:function(){return '#/bai'}},{id:'san-pham',ten:'Sản phẩm',hinh:'hop',link:function(){return '#/san-pham'}},{id:'banner',ten:'Ảnh trang chủ',hinh:'anh',link:function(){return '#/banner'}},{id:'thu',ten:'Thư liên hệ',hinh:'thu',link:function(){return '#/thu'}},{id:'tai-khoan',ten:'Tài khoản',hinh:'nguoi',link:function(){return '#/tai-khoan'}},{id:'web',ten:'Xem trang web',hinh:'web',link:function(){return window.VRG.goc+'/'}},{id:'ra',ten:'Đăng xuất',hinh:'ra',link:function(){return '#/ra'}}]};
+</script>
+<script src="crck.js"></script><script src="qt.js"></script></body></html>

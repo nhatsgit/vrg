@@ -1,0 +1,1 @@
+{ "name": "vrg-web", "private": true, "type": "module", "scripts": { "dung": "node tao/tao.mjs", "xem": "node tao/xem.mjs" }, "engines": { "node": ">=20" } }

@@ -1,0 +1,37 @@
+name: Dựng và đăng web
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  schedule: [{ cron: "7,22,37,52 * * * *" }]
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: { name: github-pages, url: "${{ steps.dang.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Nội dung có gì mới không
+        id: moi
+        run: |
+          API=$(node -p "require('./cau-hinh.json').api"); WEB=$(node -p "require('./cau-hinh.json').web")
+          P=$(curl -sf --retry 3 --max-time 60 "$API/api/phien" | node -p "JSON.parse(require('fs').readFileSync(0)).phien") || exit 1
+          C=$(curl -s --max-time 30 "$WEB/phien.json?$(date +%s)" | node -p "try{JSON.parse(require('fs').readFileSync(0)).phien}catch(e){''}")
+          echo "máy chủ $P, web $C"; echo "phien=$P" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$P" = "$C" ]; then echo "co=khong" >> "$GITHUB_OUTPUT"; else echo "co=co" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache@v4
+        if: steps.moi.outputs.co == 'co'
+        with: { path: tep-nho, key: "tep-${{ steps.moi.outputs.phien }}", restore-keys: tep- }
+      - name: Dựng trang
+        if: steps.moi.outputs.co == 'co'
+        env: { BAT_BUOC_API: "1" }
+        run: node tao/tao.mjs && (node tao/kiem.mjs || echo "::warning::Có liên kết hỏng, xem ở trên")
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.moi.outputs.co == 'co'
+        with: { path: ra }
+      - uses: actions/deploy-pages@v4
+        if: steps.moi.outputs.co == 'co'
+        id: dang

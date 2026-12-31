@@ -1,0 +1,20 @@
+{
+  "goc": "/vrg",
+  "web": "https://nhatsgit.github.io/vrg",
+  "api": "https://vrg-crck-api-736195905021.asia-southeast1.run.app",
+  "an_google": true,
+  "mo_ta": {
+    "vi": "Công ty Cổ phần Cao su VRG Chư Sê – Kampong Thom trồng, khai thác và chế biến cao su bền vững tại tỉnh Kampong Thom, Campuchia.",
+    "en": "VRG Chu Se – Kampong Thom Rubber Joint Stock Company: sustainable rubber plantation, tapping and processing in Kampong Thom, Cambodia."
+  },
+  "trang": {
+    "gioi_thieu": { "vi": { "ten": "Giới thiệu", "duong_dan": "/gioi-thieu/" }, "en": { "ten": "About CRCK", "duong_dan": "/en/about-crck/" } },
+    "lien_he": { "vi": { "ten": "Liên hệ", "duong_dan": "/lien-he-2/" }, "en": { "ten": "Contact Us", "duong_dan": "/en/lien-he-2/" } }
+  },
+  "chuyen_huong": {
+    "/lien-he/": "/lien-he-2/", "/san-pham/": "/product-category/san-pham/san-pham-2/", "/product-category/san-pham/": "/product-category/san-pham/san-pham-2/",
+    "/cong-bo-thong-tin/": "/category/cong-bo-thong-tin/", "/truyen-thong/": "/category/truyen-thong/",
+    "/en/trang-chu/": "/en/", "/en/san-pham/": "/en/product-category/product/product-product/", "/en/product-category/product/": "/en/product-category/product/product-product/",
+    "/en/announcement/": "/en/category/announcements/", "/en/truyen-thong/": "/en/category/news-2/"
+  }
+}
