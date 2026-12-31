@@ -15,6 +15,9 @@ async function noiDung() {
 }
 const D = await noiDung(); const dang = (b) => b.trang_thai === 'dang' && (b.ngay || '') <= new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 19);
 for (const k of ['bai', 'san_pham']) D[k] = D[k].filter(dang);
+// Địa chỉ ngoài đã chết hoặc đã dời (cau-hinh.json → doi_lien_ket): đổi lúc dựng, bài gốc trong kho giữ nguyên
+const doiLk = (s) => Object.entries(cau.doi_lien_ket || {}).reduce((t, [a, b]) => t.replaceAll(a, b), String(s || '').trim());
+for (const b of [...D.bai, ...D.san_pham]) { b.noi_dung = doiLk(b.noi_dung); if (!b.anh && /\.pdf$/i.test(b.tep || '')) b.anh = cau.anh_tai_lieu; if (b.lien_ket) b.lien_ket = b.lien_ket.map((k) => ({ ten: (k.ten || '').trim(), url: doiLk(k.url) })).filter((k) => k.url).map((k) => ({ ...k, ten: k.ten || decodeURIComponent(k.url.split('/').pop()) })); }
 D.bai.sort((a, b) => (a.ngay < b.ngay ? 1 : -1)); D.san_pham.sort((a, b) => (a.thu_tu ?? 99) - (b.thu_tu ?? 99));
 fs.rmSync(RA, { recursive: true, force: true }); fs.mkdirSync(RA, { recursive: true });
 const bien = (s) => s.replaceAll('{{TS}}', GOC + '/tai-san').replaceAll('{{TEP}}', TEP).replaceAll('{{GOC}}', GOC);

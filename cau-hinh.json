@@ -16,5 +16,11 @@
     "/cong-bo-thong-tin/": "/category/cong-bo-thong-tin/", "/truyen-thong/": "/category/truyen-thong/",
     "/en/trang-chu/": "/en/", "/en/san-pham/": "/en/product-category/product/product-product/", "/en/product-category/product/": "/en/product-category/product/product-product/",
     "/en/announcement/": "/en/category/announcements/", "/en/truyen-thong/": "/en/category/news-2/"
+  },
+  "anh_tai_lieu": "2024/10/5-11.png",
+  "doi_lien_ket": {
+    "http://tapchicaosu.vn": "https://news.vrg.vn",
+    "https://app.chusekrubber.vn/login": "https://traceability.vrg-crck.com/",
+    "https://i.ex-cdn.com/nongnghiep.vn/files/content/2024/10/22/chu-se-k-093704_350-181230-003822_810-093510.jpg": "{{TEP}}/2024/11/chu-se-k-093704_350-181230-003822_810-093510.jpg"
   }
 }

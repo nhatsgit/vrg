@@ -2,3 +2,14 @@
 .bay{position:absolute!important;left:-9999px;height:1px;overflow:hidden}
 .wpcf7-response-output:empty{display:none}
 .wpcf7 form.dang-gui button{opacity:.6;pointer-events:none}
+/* Ảnh, khung, bảng trong bài không được rộng hơn khung bài (WordPress ghi sẵn bề rộng, có bài 1920px, làm tràn trang) */
+.article-content article,.product-detail .description{min-width:0;overflow-wrap:anywhere}
+.article-content :is(figure,img,video,iframe,embed,object),.product-detail .description :is(figure,img,video,iframe){max-width:100%!important}
+.article-content :is(img,video){height:auto}
+.article-content article table{max-width:100%}
+/* Tệp, video, bộ ảnh kèm theo bài */
+.kem-theo{margin-top:24px}.kem-theo>*+*{margin-top:24px}
+.kem-video{position:relative;padding-top:56.25%}.kem-video>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kem-anh{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}@media(min-width:768px){.kem-anh{grid-template-columns:repeat(3,1fr);gap:16px}}
+.kem-pdf{width:100%;height:min(80vh,900px);border:1px solid #e5e7eb}@media(max-width:767px){.kem-pdf{display:none}}
+.search-page h1.title-64{color:#228847;font-weight:700;letter-spacing:0;font-size:1.875rem;line-height:1.25;font-family:inherit}@media(min-width:1024px){.search-page h1.title-64{font-size:2.5rem}}
