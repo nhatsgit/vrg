@@ -13,7 +13,7 @@
   },
   "chuyen_huong": {
     "/lien-he/": "/lien-he-2/", "/san-pham/": "/product-category/san-pham/san-pham-2/", "/product-category/san-pham/": "/product-category/san-pham/san-pham-2/",
-    "/cong-bo-thong-tin/": "/category/cong-bo-thong-tin/", "/truyen-thong/": "/category/truyen-thong/",
+    "/cong-bo-thong-tin/": "/category/cong-bo-thong-tin/", "/truyen-thong/": "/category/truyen-thong/", "/truy-xuat-nguon-goc/": "https://traceability.vrg-crck.com/",
     "/en/trang-chu/": "/en/", "/en/san-pham/": "/en/product-category/product/product-product/", "/en/product-category/product/": "/en/product-category/product/product-product/",
     "/en/announcement/": "/en/category/announcements/", "/en/truyen-thong/": "/en/category/news-2/"
   },
