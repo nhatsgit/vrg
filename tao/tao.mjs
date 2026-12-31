@@ -21,6 +21,9 @@ const bien = (s) => s.replaceAll('{{TS}}', GOC + '/tai-san').replaceAll('{{TEP}}
 const trong = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const dsUrl = []; const CSS = Date.now().toString(36);
 
+// Gạch chân mục menu đang mở: trang trong cùng nhánh danh mục, sản phẩm cũng tính
+const NHANH = [[/^\/(en\/)?(product|product-category)\//, /product-category\//], [/^\/category\/cong-bo-thong-tin\/|^\/en\/category\/announcements\//, /cong-bo-thong-tin|announcements/], [/^\/category\/truyen-thong\/|^\/en\/category\/news-2\//, /truyen-thong|news-2/]];
+const menu = (h, duong) => { const n = NHANH.find(([a]) => a.test(duong)); return h.replace(/(<li id="menu-item-\d+" class="menu-item)([^>]*><a href=")([^"]*)"/g, (x, a, b, u) => (u === GOC + duong || (n && u.startsWith(GOC + '/') && n[1].test(u)) ? `${a} current-menu-item${b}${u}"` : x)); };
 function ghi(duong, { l, tieu_de, mo_ta, anh, lop = '', cap = {}, than, loai = 'website', an_: khongIndex }) {
   const c = K.CHU[l], tua = tieu_de ? `${tieu_de} - ${c.ten}` : c.ten, mt = K.an(trong(mo_ta).slice(0, 160)), u = WEB + duong, a = anh ? bien('{{TEP}}/') + anh : bien('{{TS}}') + '/img/logo.png';
   const nn = ['vi', 'en'].map((x) => `<li class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-${x}${x === l ? ' wpml-ls-current-language' : ''} wpml-ls-item-legacy-list-horizontal"><a href="${GOC}${cap[x] || K.CHU[x].goc}" class="wpml-ls-link"><span class="wpml-ls-native" lang="${x}">${x === 'vi' ? 'VN' : 'EN'}</span></a></li>`).join('');
@@ -32,7 +35,7 @@ ${khongIndex || cau.an_google ? '<meta name="robots" content="noindex">' : ''}<l
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,700;1,700&amp;family=Afacad:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${GOC}/tai-san/styles/wp.css"><link rel="stylesheet" href="${GOC}/tai-san/styles/core.min.css"><link rel="stylesheet" href="${GOC}/tai-san/styles/main.min.css"><link rel="stylesheet" href="${GOC}/tai-san/styles/them.css?v=${CSS}">
 <script>window.VRG=${JSON.stringify({ goc: GOC, api: API, tep: TEP, tep_api: API + '/tep', l })}</script></head>
-<body class="${lop}">${bien(doc(`mau/dau_${l}.html`)).replace('{{NGON_NGU}}', `<div class="wpml-ls-statics-shortcode_actions wpml-ls wpml-ls-legacy-list-horizontal"><ul>${nn}</ul></div>`)}<main>${bien(than)}</main>${bien(doc(`mau/cuoi_${l}.html`))}
+<body class="${lop}">${menu(bien(doc(`mau/dau_${l}.html`)), duong).replace('{{NGON_NGU}}', `<div class="wpml-ls-statics-shortcode_actions wpml-ls wpml-ls-legacy-list-horizontal"><ul>${nn}</ul></div>`)}<main>${bien(than)}</main>${bien(doc(`mau/cuoi_${l}.html`))}
 <script src="${GOC}/tai-san/scripts/core.min.js"></script><script src="${GOC}/tai-san/scripts/main.min.js"></script><script src="${GOC}/tai-san/scripts/custom.js"></script><script src="${GOC}/tai-san/scripts/vrg.js?v=${CSS}"></script></body></html>`;
   const f = path.join(RA, duong.endsWith('/') ? duong + 'index.html' : duong); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html);
   if (!khongIndex) dsUrl.push([u, '']);
@@ -63,7 +66,7 @@ for (const l of ['vi', 'en']) {
   for (const t of D.tu_khoa.filter((x) => x.lang === l)) { const tr = chia(bai.filter((b) => b.tu_khoa.includes(t.id)), 6); if (!tr[0].length) continue; tr.forEach((ds, i) => ghi(i ? `${t.duong_dan}page/${i + 1}/` : t.duong_dan, { l, tieu_de: t.ten, lop: 'archive tag', than: K.the({ t, ds, so: i + 1, tong: tr.length, c, dau: [...dau, [t.ten]] }) })); }
   const nsp = D.nhom_sp.filter((x) => x.lang === l);
   for (const d of nsp) ghi(d.duong_dan, { l, tieu_de: d.ten, lop: 'archive tax-product-category', anh: d.banner, cap: capNsp(d), than: K.nhomSanPham({ d, con: nsp, ds: sp.filter((x) => x.nhom_sp === d.id), c, dau: [...dau, [d.ten]] }) });
-  for (const b of sp) ghi(b.duong_dan, { l, tieu_de: b.tieu_de, mo_ta: b.tom_tat || b.noi_dung, anh: b.anh, lop: 'single single-product', cap: capSp(b), than: K.sanPham({ b, c, dau: [...dau, [b.tieu_de]], khac: sp.filter((x) => x.id !== b.id).slice(0, 8), form: doc(`mau/form_sp_${l}.html`) }) });
+  for (const b of sp) ghi(b.duong_dan, { l, tieu_de: b.tieu_de, mo_ta: b.tom_tat || b.noi_dung, anh: b.anh, lop: 'single single-product', cap: capSp(b), than: K.sanPham({ b, c, dau: [...dau, [b.tieu_de]], khac: sp.filter((x) => x.id !== b.id && x.nhom_sp === b.nhom_sp).slice(0, 8), form: doc(`mau/form_sp_${l}.html`) }) });
   ghi(l === 'vi' ? '/tim-kiem/' : '/en/search/', { l, tieu_de: c.tim, lop: 'search', cap: { vi: '/tim-kiem/', en: '/en/search/' }, than: K.timKiem(c), an_: true });
   fs.writeFileSync(path.join(RA, `tim_${l}.json`), JSON.stringify([...bai, ...sp].map((b) => ({ t: b.tieu_de, u: b.duong_dan, a: b.anh, n: K.ngay(b.ngay), s: trong(b.noi_dung).slice(0, 3000) }))));
 }
